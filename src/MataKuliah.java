@@ -1,26 +1,42 @@
+
 public class MataKuliah {
+
+    // Atribut mata kuliah
     private String kode;
     private String nama;
     private int sks;
     private int semester;
-    private String periode;
+    private String penawaran;
+
+    // Status kelulusan mahasiswa
     private boolean lulus;
 
     // Daftar mata kuliah prasyarat
     private SinglyLinkedList<MataKuliah> daftarPrasyarat;
 
-    public MataKuliah(String kode, String nama, int sks, int semester, String periode) {
+
+    // Constructor
+    public MataKuliah(
+        String kode,
+        String nama,
+        int sks,
+        int semester,
+        String penawaran
+    ) {
         this.kode = kode;
         this.nama = nama;
         this.sks = sks;
         this.semester = semester;
-        this.periode = periode;
+        this.penawaran = penawaran;
 
         this.lulus = false;
 
-        this.daftarPrasyarat = new SinglyLinkedList<>();
+        this.daftarPrasyarat =
+            new SinglyLinkedList<>();
     }
 
+
+    // Getter dan Setter Kode
     public String getKode() {
         return kode;
     }
@@ -29,6 +45,8 @@ public class MataKuliah {
         this.kode = kode;
     }
 
+
+    // Getter dan Setter Nama
     public String getNama() {
         return nama;
     }
@@ -37,6 +55,8 @@ public class MataKuliah {
         this.nama = nama;
     }
 
+
+    // Getter dan Setter SKS
     public int getSks() {
         return sks;
     }
@@ -45,6 +65,8 @@ public class MataKuliah {
         this.sks = sks;
     }
 
+
+    // Getter dan Setter Semester
     public int getSemester() {
         return semester;
     }
@@ -53,14 +75,18 @@ public class MataKuliah {
         this.semester = semester;
     }
 
-    public String getPeriode() {
-        return periode;
+
+    // Getter dan Setter Penawaran
+    public String getPenawaran() {
+        return penawaran;
     }
 
-    public void setPeriode(String periode) {
-        this.periode = periode;
+    public void setPenawaran(String penawaran) {
+        this.penawaran = penawaran;
     }
 
+
+    // Getter dan Setter Status Kelulusan
     public boolean isLulus() {
         return lulus;
     }
@@ -69,7 +95,11 @@ public class MataKuliah {
         this.lulus = lulus;
     }
 
-    public SinglyLinkedList<MataKuliah> getDaftarPrasyarat() {
+
+    // Mengambil daftar prasyarat
+    public SinglyLinkedList<MataKuliah>
+        getDaftarPrasyarat() {
+
         return daftarPrasyarat;
     }
 
@@ -83,6 +113,7 @@ public class MataKuliah {
     // Menampilkan informasi mata kuliah
     @Override
     public String toString() {
-        return kode + " - " + nama + " (" + sks + " SKS)";
+        return kode + " - " + nama
+            + " (" + sks + " SKS)";
     }
 }
