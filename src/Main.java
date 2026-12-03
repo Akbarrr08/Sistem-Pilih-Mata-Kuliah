@@ -42,6 +42,7 @@ public class Main {
                 //Mengambil informasi dari file mahasiswa
                 String smtMhs = bacaSemesterMahasiswa(m);
                 String[] mkLulusMhs = bacaMkLulus(m);
+                m.close();
                 
         } catch (Exception e) {
             System.err.println(e.getMessage());
