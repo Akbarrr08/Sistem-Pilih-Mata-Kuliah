@@ -1,2 +1,5 @@
 *.class
 bin/
+TestGraph.java
+TestGraphData.java
+TestMataKuliah.java

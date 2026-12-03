@@ -1,4 +1,3 @@
-
 public class SinglyLinkedList<T> {
 
     private Node<T> head;
@@ -21,7 +20,6 @@ public class SinglyLinkedList<T> {
             tail.setNext(newNode);
             tail = newNode;
         }
-
         size++;
     }
 
@@ -35,23 +33,18 @@ public class SinglyLinkedList<T> {
             newNode.setNext(head);
             head = newNode;
         }
-
         size++;
     }
 
     public T get(int index) {
         if (index < 0 || index >= size) {
-            throw new IndexOutOfBoundsException(
-                "Index tidak valid: " + index
-            );
+            throw new IndexOutOfBoundsException("Index tidak valid");
         }
 
         Node<T> current = head;
-
         for (int i = 0; i < index; i++) {
             current = current.getNext();
         }
-
         return current.getData();
     }
 
@@ -71,10 +64,13 @@ public class SinglyLinkedList<T> {
         Node<T> current = head;
 
         while (current != null) {
-            System.out.print(current.getData() + " -> ");
+            System.out.print(current.getData());
+            if (current.getNext() != null) {
+                System.out.print(" -> ");
+            }
             current = current.getNext();
         }
 
-        System.out.println("NULL");
+        System.out.println("List Kosong");
     }
 }

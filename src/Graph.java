@@ -1,28 +1,20 @@
-
 public class Graph {
-
-    // Menyimpan seluruh vertex mata kuliah
     private SinglyLinkedList<MataKuliah> daftarMK;
 
-
-    // Constructor
     public Graph() {
         daftarMK = new SinglyLinkedList<>();
     }
 
-
     // Menambahkan mata kuliah ke dalam Graph
     public boolean tambahMK(MataKuliah mk) {
-
         if (mk == null) {
             return false;
         }
 
-        // Memeriksa apakah kode sudah ada
+        // Memeriksa apakah mk sudah ada
         if (cariMK(mk.getKode()) != null) {
             return false;
         }
-
         daftarMK.addLast(mk);
 
         return true;
@@ -31,7 +23,6 @@ public class Graph {
 
     // Mencari mata kuliah berdasarkan kode
     public MataKuliah cariMK(String kode) {
-
         if (kode == null) {
             return null;
         }
@@ -39,27 +30,18 @@ public class Graph {
         Node<MataKuliah> current = daftarMK.getHead();
 
         while (current != null) {
-
             MataKuliah mk = current.getData();
-
             if (mk.getKode().equalsIgnoreCase(kode.trim())) {
                 return mk;
             }
-
             current = current.getNext();
         }
-
         return null;
     }
 
 
     // Menambahkan relasi prasyarat
-    public boolean tambahPrasyarat(
-        String kodePrasyarat,
-        String kodeTujuan
-    ) {
-
-        // Mencari kedua mata kuliah
+    public boolean tambahPrasyarat(String kodePrasyarat, String kodeTujuan) {
         MataKuliah prasyarat = cariMK(kodePrasyarat);
         MataKuliah tujuan = cariMK(kodeTujuan);
 
@@ -74,21 +56,16 @@ public class Graph {
         }
 
         // Memeriksa apakah relasi sudah ada
-        Node<MataKuliah> current =
-            tujuan.getDaftarPrasyarat().getHead();
+        Node<MataKuliah> current = tujuan.getDaftarPrasyarat().getHead();
 
         while (current != null) {
-
             if (current.getData() == prasyarat) {
                 return false;
             }
-
             current = current.getNext();
         }
-
         // Menambahkan prasyarat ke daftar tujuan
         tujuan.tambahPrasyarat(prasyarat);
-
         return true;
     }
 
@@ -101,17 +78,17 @@ public class Graph {
 
     // Menampilkan seluruh mata kuliah
     public void tampilkanGraph() {
-
         Node<MataKuliah> current = daftarMK.getHead();
 
         while (current != null) {
-
             MataKuliah mk = current.getData();
 
-            System.out.print(mk.getKode() + " -> ");
+            System.out.print(mk.getKode());
+            if (current.getNext() != null) {
+                System.out.println(" -> ");
+            }
 
             mk.getDaftarPrasyarat().display();
-
             current = current.getNext();
         }
     }
